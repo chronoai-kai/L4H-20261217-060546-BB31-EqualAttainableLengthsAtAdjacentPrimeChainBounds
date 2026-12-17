@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-060546-BB31-EqualAttainableLengthsAtAdjacentPrimeChainBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "8572e80ce0d08a51bbc084eb2e52bc006c4c60057f3c60a106e156d0b7f38c6a",
+      "source": {
+        "revision": "61dfb216f0372efee4df6b6b19ef9fd5e99ef5b3",
+        "path": "README.md",
+        "sha256": "bdae70cb73f13f3f3bb2688aa1788ab3c3e34392cea79052ed7e894277f88f05",
+        "authors": [
+          "Esteban Crespi de Valldaura"
+        ],
+        "locator": "Comparison of consecutive bounds, line 4",
+        "prior_credit": "Esteban Crespi de Valldaura, OEIS A181437, revision thirty five. The starting primes and the bound on successive gap changes follow the entry and its search rule."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $n>1$ and every integer $t\\ge0$, prove that there exists an admissible list of length $t$ for $b=2n+1$ exactly when there exists one of the same length for $b=2n$.",
+          "title": "Equal attainable lengths at adjacent prime chain bounds",
+          "value": "Compare the two sets of attainable lengths while allowing distinct prime witnesses."
+        },
+        "zh": {
+          "statement": "对每个整数 $n>1$ 和每个整数 $t\\ge0$，证明在 $b=2n+1$ 时存在长为 $t$ 的合法序列，当且仅当在 $b=2n$ 时也存在长为 $t$ 的合法序列。",
+          "title": "相邻差分界下素数列可达到的长度",
+          "value": "允许两边选取不同的素数列来比较可达到的长度集合。"
+        }
+      }
+    }
+  }
 }
