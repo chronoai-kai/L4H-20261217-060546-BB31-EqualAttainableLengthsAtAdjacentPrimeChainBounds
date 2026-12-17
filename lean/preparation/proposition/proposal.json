@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For n > 1",
+      "id": "range",
+      "lean_fragment": "1 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(2n + 1)",
+      "id": "odd",
+      "lean_fragment": "length181437 (2*n+1) t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(2n)",
+      "id": "even",
+      "lean_fragment": "length181437 (2*n) t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-61dfb216f0372efee4df6b6b19ef9fd5e99ef5b3",
+  "reading": {
+    "en": {
+      "contribution": "Compare the two sets of attainable lengths while allowing distinct prime witnesses.",
+      "credit": "Esteban Crespi de Valldaura, OEIS A181437, revision thirty five. The starting primes and the bound on successive gap changes follow the entry and its search rule.",
+      "motivation": "The first triple may have odd second difference even though every later triple has even second difference.",
+      "statement": "For every integer $n>1$ and every integer $t\\ge0$, prove that there exists an admissible list of length $t$ for $b=2n+1$ exactly when there exists one of the same length for $b=2n$.",
+      "title": "Equal attainable lengths at adjacent prime chain bounds"
+    },
+    "zh": {
+      "contribution": "允许两边选取不同的素数列来比较可达到的长度集合。",
+      "credit": "Esteban Crespi de Valldaura 所撰的整数数列在线百科全书 A181437 第三十五版。起始素数和相邻间距变化的限制取自条目及其搜索规则。",
+      "motivation": "首个三元组的二阶差分可能为奇数，此后的三元组才全由奇素数组成。",
+      "statement": "对每个整数 $n>1$ 和每个整数 $t\\ge0$，证明在 $b=2n+1$ 时存在长为 $t$ 的合法序列，当且仅当在 $b=2n$ 时也存在长为 $t$ 的合法序列。",
+      "title": "相邻差分界下素数列可达到的长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-060546-BB31-EqualAttainableLengthsAtAdjacentPrimeChainBounds",
+  "review_scope": {
+    "boundary_cases": "The claim starts at the pair four and five. Lengths zero and one are impossible. The triple two, three, eleven is legal at seven but fails at six.",
+    "correspondence": {
+      "conclusion": "For every integer $n>1$ and every integer $t\\ge0$, prove that there exists an admissible list of length $t$ for $b=2n+1$ exactly when there exists one of the same length for $b=2n$.",
+      "correspondence": "Truncating any chain retains every length from two up to its size. Thus the attainable lengths encode exactly the maximum, using an unbounded initial interval for an infinite value. Equality of lengths does not require equality of lists. This is the assertion in the comment without assuming general finiteness.",
+      "definitions": "The two sum comparisons bound both signs of the second difference without truncated subtraction. Only consecutive positions in the selected list are tested. A list attaining a length supplies its witness.",
+      "hypotheses": "For a positive integer $b$, call a finite list $p_0,\\ldots,p_{t-1}$ admissible if it consists of strictly increasing primes, begins with $2,3$ and satisfies $|p_{i+2}+p_i-2p_{i+1}|\\le b$ for every $0\\le i<t-2$. Primes may be skipped. Length counts both starting terms.",
+      "reviewer": "site-review-SbbbVz14w-iD_4QBUWCpccs5l0sS-U8oUUF0B_r4g5E",
+      "scope": "Comparison of consecutive bounds, line 4",
+      "source_statement": "For every integer $n>1$ and every integer $t\\ge0$, prove that there exists an admissible list of length $t$ for $b=2n+1$ exactly when there exists one of the same length for $b=2n$."
+    },
+    "dependencies": "Primality, finite lists and natural number inequalities. Each list access by index has a strict length guard.",
+    "domains": "Finite lists of natural primes with a fixed pair of initial values. Indices and the gap change bound are natural numbers.",
+    "nonvacuity": "The two starting primes form a legal list for every positive bound. The list of two, three, five and seven also works for every such bound.",
+    "preparer": "site-publication-61dfb216f0372efee4df6b6b19ef9fd5e99ef5b3",
+    "reviewer": "site-review-SbbbVz14w-iD_4QBUWCpccs5l0sS-U8oUUF0B_r4g5E",
+    "source_sha256": "bdae70cb73f13f3f3bb2688aa1788ab3c3e34392cea79052ed7e894277f88f05",
+    "target_digest": "8572e80ce0d08a51bbc084eb2e52bc006c4c60057f3c60a106e156d0b7f38c6a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Esteban Crespi de Valldaura"
+    ],
+    "locator": "Comparison of consecutive bounds, line 4",
+    "path": "README.md",
+    "prior_credit": "Esteban Crespi de Valldaura, OEIS A181437, revision thirty five. The starting primes and the bound on successive gap changes follow the entry and its search rule.",
+    "revision": "61dfb216f0372efee4df6b6b19ef9fd5e99ef5b3",
+    "sha256": "bdae70cb73f13f3f3bb2688aa1788ab3c3e34392cea79052ed7e894277f88f05"
+  },
+  "source_digest": "bdae70cb73f13f3f3bb2688aa1788ab3c3e34392cea79052ed7e894277f88f05",
+  "sources": {
+    "README.md": {
+      "sha256": "bdae70cb73f13f3f3bb2688aa1788ab3c3e34392cea79052ed7e894277f88f05"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Data.List.Basic\n\ndef chain181437 (b : ℕ) (xs : List ℕ) : Prop :=\n  (∃ tail, xs = 2 :: 3 :: tail) ∧\n  (∀ p ∈ xs, Nat.Prime p) ∧\n  (∀ i : ℕ, i+1 < xs.length → xs.getD i 0 < xs.getD (i+1) 0) ∧\n  ∀ i : ℕ, i+2 < xs.length →\n    xs.getD (i+2) 0 + xs.getD i 0 ≤ 2 * xs.getD (i+1) 0 + b ∧\n    2 * xs.getD (i+1) 0 ≤ xs.getD (i+2) 0 + xs.getD i 0 + b\n\ndef length181437 (b t : ℕ) : Prop :=\n  ∃ xs, chain181437 b xs ∧ xs.length = t\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n → ∀ t : ℕ, length181437 (2*n+1) t ↔ length181437 (2*n) t\n",
+    "state": "preparing",
+    "target_digest": "8572e80ce0d08a51bbc084eb2e52bc006c4c60057f3c60a106e156d0b7f38c6a"
+  },
+  "target_id": "proposition"
+}
