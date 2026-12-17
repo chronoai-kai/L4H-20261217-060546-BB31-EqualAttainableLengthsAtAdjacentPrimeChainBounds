@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "8572e80ce0d08a51bbc084eb2e52bc006c4c60057f3c60a106e156d0b7f38c6a",
-      "source": {
-        "revision": "61dfb216f0372efee4df6b6b19ef9fd5e99ef5b3",
-        "path": "README.md",
-        "sha256": "bdae70cb73f13f3f3bb2688aa1788ab3c3e34392cea79052ed7e894277f88f05",
-        "authors": [
-          "Esteban Crespi de Valldaura"
-        ],
-        "locator": "Comparison of consecutive bounds, line 4",
-        "prior_credit": "Esteban Crespi de Valldaura, OEIS A181437, revision thirty five. The starting primes and the bound on successive gap changes follow the entry and its search rule."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $n>1$ and every integer $t\\ge0$, prove that there exists an admissible list of length $t$ for $b=2n+1$ exactly when there exists one of the same length for $b=2n$.",
@@ -35,7 +23,43 @@
           "title": "相邻差分界下素数列可达到的长度",
           "value": "允许两边选取不同的素数列来比较可达到的长度集合。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The claim starts at the pair four and five. Lengths zero and one are impossible. The triple two, three, eleven is legal at seven but fails at six.",
+        "correspondence": {
+          "conclusion": "For every integer $n>1$ and every integer $t\\ge0$, prove that there exists an admissible list of length $t$ for $b=2n+1$ exactly when there exists one of the same length for $b=2n$.",
+          "correspondence": "Truncating any chain retains every length from two up to its size. Thus the attainable lengths encode exactly the maximum, using an unbounded initial interval for an infinite value. Equality of lengths does not require equality of lists. This is the assertion in the comment without assuming general finiteness.",
+          "definitions": "The two sum comparisons bound both signs of the second difference without truncated subtraction. Only consecutive positions in the selected list are tested. A list attaining a length supplies its witness.",
+          "hypotheses": "For a positive integer $b$, call a finite list $p_0,\\ldots,p_{t-1}$ admissible if it consists of strictly increasing primes, begins with $2,3$ and satisfies $|p_{i+2}+p_i-2p_{i+1}|\\le b$ for every $0\\le i<t-2$. Primes may be skipped. Length counts both starting terms.",
+          "reviewer": "site-review-SbbbVz14w-iD_4QBUWCpccs5l0sS-U8oUUF0B_r4g5E",
+          "scope": "Comparison of consecutive bounds, line 4",
+          "source_statement": "For every integer $n>1$ and every integer $t\\ge0$, prove that there exists an admissible list of length $t$ for $b=2n+1$ exactly when there exists one of the same length for $b=2n$."
+        },
+        "dependencies": "Primality, finite lists and natural number inequalities. Each list access by index has a strict length guard.",
+        "domains": "Finite lists of natural primes with a fixed pair of initial values. Indices and the gap change bound are natural numbers.",
+        "evidence": {
+          "audit_sha256": "82d825e46ccb99f4b4d8c16979b04b288a670eb81b82e9508509e7d5d726bf47",
+          "owner_pull_request": 1,
+          "proposal_sha256": "949e1270b34b79a071872abb1f028836e9c01213523d2860120b3e96cba22f92"
+        },
+        "nonvacuity": "The two starting primes form a legal list for every positive bound. The list of two, three, five and seven also works for every such bound.",
+        "preparer": "site-publication-61dfb216f0372efee4df6b6b19ef9fd5e99ef5b3",
+        "reviewer": "site-review-SbbbVz14w-iD_4QBUWCpccs5l0sS-U8oUUF0B_r4g5E",
+        "source_sha256": "bdae70cb73f13f3f3bb2688aa1788ab3c3e34392cea79052ed7e894277f88f05",
+        "target_digest": "8572e80ce0d08a51bbc084eb2e52bc006c4c60057f3c60a106e156d0b7f38c6a"
+      },
+      "source": {
+        "authors": [
+          "Esteban Crespi de Valldaura"
+        ],
+        "locator": "Comparison of consecutive bounds, line 4",
+        "path": "README.md",
+        "prior_credit": "Esteban Crespi de Valldaura, OEIS A181437, revision thirty five. The starting primes and the bound on successive gap changes follow the entry and its search rule.",
+        "revision": "61dfb216f0372efee4df6b6b19ef9fd5e99ef5b3",
+        "sha256": "bdae70cb73f13f3f3bb2688aa1788ab3c3e34392cea79052ed7e894277f88f05"
+      },
+      "state": "ready",
+      "target_digest": "8572e80ce0d08a51bbc084eb2e52bc006c4c60057f3c60a106e156d0b7f38c6a"
     }
   }
 }

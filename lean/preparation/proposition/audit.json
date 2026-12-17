@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first pair is four and five. Neither side admits lengths zero or one.",
+      "clause": "range",
+      "conclusion": "The strict lower guard gives precisely the integers beginning at two. The claim ranges over arbitrarily large adjacent bounds beyond the finite table.",
+      "definitions": "The strict lower guard gives precisely the integers beginning at two.",
+      "dependencies": "Natural primality and finite list operations suffice to state the clause. All indexed accesses are within the length guards.",
+      "hypotheses": "All selected entries must be prime and strictly increasing from two and three. Both gap change inequalities apply to every triple.",
+      "nonvacuity": "Two and three form an admissible pair at every allowed bound. Appending five and seven changes the gaps by one and zero.",
+      "quantifiers": "Each natural parameter above one compares both directions at every natural length.",
+      "scope_and_credit": "Revision thirty five of the cited sequence supplies this claim at Comparison of consecutive bounds, line 4. The recursive rule confirms both signs of the difference bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first pair is four and five. Neither side admits lengths zero or one.",
+      "clause": "odd",
+      "conclusion": "The odd bound is twice the parameter plus one with a separate existential list. The claim ranges over arbitrarily large adjacent bounds beyond the finite table.",
+      "definitions": "The odd bound is twice the parameter plus one with a separate existential list.",
+      "dependencies": "Natural primality and finite list operations suffice to state the clause. All indexed accesses are within the length guards.",
+      "hypotheses": "All selected entries must be prime and strictly increasing from two and three. Both gap change inequalities apply to every triple.",
+      "nonvacuity": "Two and three form an admissible pair at every allowed bound. Appending five and seven changes the gaps by one and zero.",
+      "quantifiers": "Each natural parameter above one compares both directions at every natural length.",
+      "scope_and_credit": "Revision thirty five of the cited sequence supplies this claim at Comparison of consecutive bounds, line 4. The recursive rule confirms both signs of the difference bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first pair is four and five. Neither side admits lengths zero or one.",
+      "clause": "even",
+      "conclusion": "The even bound doubles the parameter and retains the very same requested length. The claim ranges over arbitrarily large adjacent bounds beyond the finite table.",
+      "definitions": "The even bound doubles the parameter and retains the very same requested length.",
+      "dependencies": "Natural primality and finite list operations suffice to state the clause. All indexed accesses are within the length guards.",
+      "hypotheses": "All selected entries must be prime and strictly increasing from two and three. Both gap change inequalities apply to every triple.",
+      "nonvacuity": "Two and three form an admissible pair at every allowed bound. Appending five and seven changes the gaps by one and zero.",
+      "quantifiers": "Each natural parameter above one compares both directions at every natural length.",
+      "scope_and_credit": "Revision thirty five of the cited sequence supplies this claim at Comparison of consecutive bounds, line 4. The recursive rule confirms both signs of the difference bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "949e1270b34b79a071872abb1f028836e9c01213523d2860120b3e96cba22f92",
+  "repository": "lean4human/L4H-20261217-060546-BB31-EqualAttainableLengthsAtAdjacentPrimeChainBounds",
+  "reviewer_operation": "site-review-SbbbVz14w-iD_4QBUWCpccs5l0sS-U8oUUF0B_r4g5E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Line four compares lengths. Every prefix of length at least two remains valid. Thus the attainable sets encode the same maximum or unboundedness. The first triple two, three, eleven separates the actual lists at bounds seven and six, so the source parity observation alone does not prove the comparison. The target correctly permits distinct witnesses. The chain predicate guards each access and permits skipping primes. Both signs are enforced. The bilingual statements, source and titles agree with the checked manuscript.",
+  "source_digest": "bdae70cb73f13f3f3bb2688aa1788ab3c3e34392cea79052ed7e894277f88f05",
+  "target_id": "proposition"
+}
