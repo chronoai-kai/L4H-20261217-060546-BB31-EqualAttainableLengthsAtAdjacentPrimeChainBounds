@@ -1,4 +1,4 @@
-# Equal chain lengths at three pairs of adjacent bounds
+# Equal chain lengths at adjacent bounds
 
 Lean verifies equality of the sets of attainable lengths at bounds 108 and 109, 228 and 229, and 374 and 375. It also verifies the general case where both $2n+5$ and $2n+7$ are prime. [Case 54](Case54.lean) · [Case 114](Case114.lean) · [Case 187](Case187.lean) · [Prime bridge](PrimeBridge.lean)
 
@@ -24,4 +24,4 @@ lake env sh -eu -c '
 '
 ```
 
-The resulting theorems depend on propext, Classical.choice, and Quot.sound. Arbitrary bounds remain unresolved. Within the exploratory screen through $n=200$, the first unresolved matching search at depth 16 was $n=177$. That bound on search depth concerns the certificates, while the three Lean theorems quantify over every length. [Frozen target](https://github.com/lean4human/L4H-20261217-060546-BB31-EqualAttainableLengthsAtAdjacentPrimeChainBounds/blob/406f88551bdf1e35f30fa735bba57ce67d2ac5e3/lean/targets/proposition/Target.lean)
+The resulting theorems depend on propext, Classical.choice, and Quot.sound. The certificate for $n=177$ now also covers every attainable length at bounds 354 and 355. The original search left this case open at depth 16. The new replay reaches depth 35. The frozen proposition still asks for every $n>1$. [Bound-177 certificate and replay](case177/README.md) [Frozen target](https://github.com/lean4human/L4H-20261217-060546-BB31-EqualAttainableLengthsAtAdjacentPrimeChainBounds/blob/406f88551bdf1e35f30fa735bba57ce67d2ac5e3/lean/targets/proposition/Target.lean)
