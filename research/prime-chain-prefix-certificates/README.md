@@ -17,7 +17,7 @@ lake env sh -eu -c '
     -o "$research/Target.olean" ../targets/proposition/Target.lean
   lean --trust=0 --root="$research" \
     -o "$research/ExactPrefixCover.olean" "$research/ExactPrefixCover.lean"
-  for source in PrimeBridge Case54 Case114 Case187; do
+  for source in PrimeBridge Case54 Case114 Case187 FifthPrimeThreshold; do
     lean --trust=0 --root="$research" -DmaxRecDepth=16000 -DmaxHeartbeats=4000000 \
       "$research/$source.lean"
   done
@@ -25,3 +25,9 @@ lake env sh -eu -c '
 ```
 
 The resulting theorems depend on propext, Classical.choice, and Quot.sound. The certificate for $n=177$ now also covers every attainable length at bounds 354 and 355. The original search left this case open at depth 16. The new replay reaches depth 35. The frozen proposition still asks for every $n>1$. [Bound-177 certificate and replay](case177/README.md) [Frozen target](https://github.com/lean4human/L4H-20261217-060546-BB31-EqualAttainableLengthsAtAdjacentPrimeChainBounds/blob/406f88551bdf1e35f30fa735bba57ce67d2ac5e3/lean/targets/proposition/Target.lean)
+
+## Fifth-prime threshold
+
+For an even bound $B\ge6$, the exceptional chain starts with $2,3,B+5,3B+7$. If $B+5+d$ is prime and $0<d\le B-2$, a replacement can rejoin at $3B+7,r$ whenever the legal fifth term $r$ satisfies $r+d\le6B+9$. Lean uses Bertrand's postulate to choose the insertion prime and checks the complete replacement and length-preserving truncation. If $r+d>6B+9$, using $B+5+d$ immediately before that same pair violates the upper bound. If the fifth-term window has no prime above the cut, all lengths agree at $B$ and $B+1$. [Lean declarations](FifthPrimeThreshold.lean) · [wanghuan-520's threshold argument](https://github.com/lean4human/L4H-20261217-060546-BB31-EqualAttainableLengthsAtAdjacentPrimeChainBounds/issues/2#issuecomment-7909434121)
+
+At $B=20364$, the offset is $20$, the exceptional third and fourth terms are $20369$ and $61099$, and the replacement uses the prime $20389$. The cut is $122173$. Lean proves that all twenty larger integers through the original upper endpoint $122193$ are composite. Thus bounds $20364$ and $20365$ admit the same lengths. For a control on the cutoff, at $B=32$ the offset $4$ gives a cut of $197$. Both $197$ and $199$ are valid fifth terms in the original chains. The replacement prefixes $2,3,5,7,41,103,r$ have final second differences $32$ and $34$, respectively. The earlier differences are $1,0,32,28$ in both cases.
